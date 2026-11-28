@@ -6,13 +6,14 @@ module numerical_flux
 contains
 
   ! Rusanov numerical flux
-  elemental function rusanov(u_L, u_R, a) result(flux)
+  pure function rusanov(u_L, u_R) result(flux)
 
-    real, intent(in) :: u_L, u_R, a
+    real, intent(in) :: u_L, u_R
     real :: flux
+    real :: a
+    a = abs(u) + sqrt((gamma*pressure)/rho)
 
-    flux = 0.5 * (a*u_L + a*u_R) &
-         - 0.5 * abs(a) * (u_R - u_L)
+    flux = 0.5*a*((u_L + u_R) - (u_R - u_L)) 
 
   end function rusanov
   
